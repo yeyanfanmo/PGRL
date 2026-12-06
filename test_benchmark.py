@@ -142,7 +142,7 @@ def sovle_instance_set(ins_set_path, ins_name_list, device, print_flag1=True, pr
 
         res = None
         for key in ins_res_dict.keys():
-            if np.all(res) == None:
+            if res is None:
                 res = ins_res_dict[key].reshape(1, 3)
             else:
                 res = np.concatenate((res, ins_res_dict[key].reshape(1, 3)), axis=0)
@@ -365,7 +365,7 @@ if __name__ == '__main__':
 
     for worker_idx in range(PROCESSES_COUNT):
         gpu_id = map_gpu_dict[worker_idx]
-        device = torch.device("cuda:%d" % (gpu_id))
+        device = torch.device("cuda:0")
         pref = uniform_weights[worker_idx].to(device)
         p_args = (worker_idx, net_save_path, input_queues[worker_idx], res_queue, device)
         proc = mp.Process(target=worker_func, args=p_args)

@@ -102,9 +102,9 @@ class FJSP(gym.Env, EzPickle):
         # un_scheduled = 1 - is_scheduled
 
         # temp1 = (start_times + self.proc_time_min.reshape(self.batch_size, -1))
-        # temp1 = torch.from_numpy(temp1).unsqueeze(1).to("cuda:1")
-        # temp2 = torch.from_numpy(self.cal_cumul_adj_batch[self.batch_idxes, :, :]).to("cuda:1")
-        # temp3 = torch.from_numpy(un_scheduled).to("cuda:1")
+        # temp1 = torch.from_numpy(temp1).unsqueeze(1).to("cuda:0")
+        # temp2 = torch.from_numpy(self.cal_cumul_adj_batch[self.batch_idxes, :, :]).to("cuda:0")
+        # temp3 = torch.from_numpy(un_scheduled).to("cuda:0")
         #
         # estimate_times = torch.bmm(temp1, temp2).squeeze() * temp3
 
